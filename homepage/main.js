@@ -71,17 +71,40 @@
     link.removeAttribute("role");
   });
   const projectCount = new Intl.NumberFormat("en-US");
-  document.querySelectorAll(".top-project-stats").forEach(async stats => {
+  const projectStats = document.querySelectorAll(".top-project-stats");
+  const refreshInterval = 3 * 60 * 1000;
+  let nextRefresh = 0;
+  let refreshTimer;
+
+  async function updateProjectStats(stats) {
     const repoLink = stats.closest(".top-project").querySelector("h3 a");
     try {
-      const response = await fetch(`https://api.github.com/repos${repoLink.pathname}`);
+      const response = await fetch(`https://api.github.com/repos${repoLink.pathname}`, {
+        cache: "no-cache",
+      });
       if (!response.ok) return;
       const { stargazers_count: stars, forks_count: forks } = await response.json();
       if (!Number.isSafeInteger(stars) || !Number.isSafeInteger(forks)) return;
       stats.querySelector("[data-stars]").textContent = projectCount.format(stars);
       stats.querySelector("[data-forks]").textContent = projectCount.format(forks);
-    } catch { /* Keep the counts included in the page. */ }
-  });
+    } catch { /* Keep the last available counts. */ }
+  }
+
+  function refreshProjectStats() {
+    window.clearTimeout(refreshTimer);
+    if (document.hidden) return;
+    const now = Date.now();
+    if (now >= nextRefresh) {
+      nextRefresh = now + refreshInterval;
+      projectStats.forEach(updateProjectStats);
+    }
+    refreshTimer = window.setTimeout(refreshProjectStats, nextRefresh - now);
+  }
+
+  if (projectStats.length) {
+    refreshProjectStats();
+    document.addEventListener("visibilitychange", refreshProjectStats);
+  }
 
   function openLinkedProject() {
     const project = document.getElementById(location.hash.slice(1))?.closest(".top-project");
