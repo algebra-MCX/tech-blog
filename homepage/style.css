@@ -420,6 +420,11 @@ main, .bio, .project-copy { min-width: 0; }
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
+.top-project-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 .top-project > p {
   margin: 12px 0 6px;
   color: var(--muted);
