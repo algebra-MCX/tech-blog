@@ -58,9 +58,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=reading-type-1">
+  <link rel="stylesheet" href="style.css?v=project-stats-1">
   <script src="config.js?v=unified-1" defer></script>
-  <script src="main.js?v=unified-1" defer></script>
+  <script src="main.js?v=project-stats-1" defer></script>
   <script src="glass.js?v=contribution-nav-1" defer></script>
 </head>
 <body>
@@ -130,6 +130,10 @@
       <div class="top-projects">
         <section class="top-project" aria-labelledby="vllm">
           <h3 id="vllm"><a href="https://github.com/vllm-project/vllm"><img class="top-project-logo" src="assets/vllm-logo.svg" width="32" height="32" alt="">vLLM</a></h3>
+          <div class="top-project-stats">
+            <span><span data-stars>97,893</span> <span data-zh="星标">Stars</span></span>
+            <span><span data-forks>25,491</span> <span data-zh="派生">Forks</span></span>
+          </div>
           <p data-zh="主导 vLLM Model Runner V2 在 GPU 集群上的 DBO 性能优化，聚焦 MoE 专家并行中的通信与计算重叠。">Led GPU cluster optimization of dual-batch overlap (DBO) for MoE expert parallelism in vLLM Model Runner V2.</p>
           <details class="contribution-details">
             <summary><span data-zh="查看贡献">Read more</span></summary>
@@ -185,6 +189,10 @@
         </section>
         <section class="top-project" aria-labelledby="sglang">
           <h3 id="sglang"><a href="https://github.com/sgl-project/sglang"><img class="top-project-logo" src="assets/sglang-logo.svg" width="32" height="32" alt="">SGLang</a></h3>
+          <div class="top-project-stats">
+            <span><span data-stars>39,213</span> <span data-zh="星标">Stars</span></span>
+            <span><span data-forks>10,998</span> <span data-zh="派生">Forks</span></span>
+          </div>
           <p data-zh="我修复双批次重叠（TBO）中的专家路由记录问题，确保每个 token 的路由结果写入正确的行。">I fix expert-routing records under two-batch overlap (TBO) so each token’s routing results are written to the right row.</p>
           <details class="contribution-details">
             <summary><span data-zh="查看贡献">Read more</span></summary>

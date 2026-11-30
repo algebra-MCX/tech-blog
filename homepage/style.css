@@ -411,6 +411,15 @@ main, .bio, .project-copy { min-width: 0; }
   object-fit: contain;
   flex: none;
 }
+.top-project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
 .top-project > p {
   margin: 12px 0 6px;
   color: var(--muted);

@@ -70,6 +70,19 @@
     link.removeAttribute("title");
     link.removeAttribute("role");
   });
+  const projectCount = new Intl.NumberFormat("en-US");
+  document.querySelectorAll(".top-project-stats").forEach(async stats => {
+    const repoLink = stats.closest(".top-project").querySelector("h3 a");
+    try {
+      const response = await fetch(`https://api.github.com/repos${repoLink.pathname}`);
+      if (!response.ok) return;
+      const { stargazers_count: stars, forks_count: forks } = await response.json();
+      if (!Number.isSafeInteger(stars) || !Number.isSafeInteger(forks)) return;
+      stats.querySelector("[data-stars]").textContent = projectCount.format(stars);
+      stats.querySelector("[data-forks]").textContent = projectCount.format(forks);
+    } catch { /* Keep the counts included in the page. */ }
+  });
+
   function openLinkedProject() {
     const project = document.getElementById(location.hash.slice(1))?.closest(".top-project");
     const details = project?.querySelector("details");
