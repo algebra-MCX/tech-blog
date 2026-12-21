@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "public": true,
   "framework": "astro",
   "buildCommand": "npm run build:site",
   "outputDirectory": "dist",
