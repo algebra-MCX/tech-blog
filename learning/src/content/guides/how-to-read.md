@@ -1,6 +1,6 @@
 ---
-title: "How to use this learning guide"
-titleZh: "如何使用这份学习指南"
+title: "How to read this tutorial"
+titleZh: "如何阅读这个教程"
 description: "Project-driven learning: a short path in, a working mental model, and the ability to explore independently."
 descriptionZh: "以项目驱动学习：尽快入门，建立可运行的心智模型，具备独立探索的能力。"
 publishDate: 2026-10-22
@@ -12,7 +12,7 @@ tags: [Start Here, Project-driven Learning]
 
 The LLM field moves fast, making it easy to learn in fragments without knowing what you understand or where to go next. Be wary of handing your core thinking over to a coding agent.
 
-Zhang Yiming has spoken about understanding as a core competitive advantage—something others must ultimately find valuable. Depth of understanding does not come from collecting more technologies. It comes from knowing which problems matter most in a field and developing your own thinking about them. That is why I wrote this guide.
+Zhang Yiming has spoken about understanding as a core competitive advantage—something others must ultimately find valuable. Depth of understanding does not come from collecting more technologies. It comes from knowing which problems matter most in a field and developing your own thinking about them. That is why I wrote this tutorial.
 
 ## 01. Get started as quickly as possible
 
@@ -20,7 +20,7 @@ Getting started should be fast, but the foundations must hold. I believe the fir
 
 For LLM infrastructure, for example, you do not need to spend two months learning all of PyTorch first. Learn the necessary concepts—tensors, autograd and GPU execution—then build a minimal inference program. Return to the principles when a concrete problem exposes a gap. Foundations should help you solve problems rather than become a barrier to starting.
 
-This is the method behind this guide: **project-driven learning**.
+This is the method behind this tutorial: **project-driven learning**.
 
 ## 02. One short entry path for each field
 
@@ -46,7 +46,7 @@ After working through a minimal inference engine, for example, you should be abl
 
 Understanding one kernel, attention mechanism or runtime in isolation is not enough. Why does a model architecture change the design of an inference system? Why does a GPU's memory hierarchy affect algorithm choices? Why do some methods that theoretically reduce computation turn out to be slower in practice? No single field offers a complete answer.
 
-I plan to develop this guide from the fundamentals to deeper ideas, weaving in my own thinking.
+I plan to develop this tutorial from the fundamentals to deeper ideas, weaving in my own thinking.
 
 ## 05. Open code and experiments
 
